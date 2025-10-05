@@ -1,0 +1,42 @@
+<div th:fragment="table">
+    <table class="table table-hover table-bordered bg-white shadow-sm">
+        <thead class="table-primary">
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Handle</th>
+            <th>Price</th>
+            <th>Image</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${products}">
+            <td th:text="${p.id}"></td>
+            <td th:text="${p.title}"></td>
+            <td th:text="${p.handle}"></td>
+            <td th:text="${#lists.isEmpty(p.variants) ? 'N/A' : p.variants.get(0).price}"></td>
+            <td>
+                <img th:if="${!#lists.isEmpty(p.images)}"
+                     th:src="${p.images.get(0).src}"
+                     style="width:60px; height:auto; border-radius:8px;">
+                <span th:if="${#lists.isEmpty(p.images)}">No Image</span>
+            </td>
+            <td>
+                <!-- Edit link -->
+                <a th:href="@{/edit/{id}(id=${p.id})}" class="btn btn-sm btn-warning">
+                    <i class="fa-solid fa-pen-to-square"></i> Edit
+                </a>
+
+                <!-- Delete button -->
+                <button hx-post="@{/delete/{id}(id=${p.id})}"
+                        hx-confirm="Are you sure you want to delete this product?"
+                        hx-target="#product-table"
+                        hx-swap="outerHTML"
+                        class="btn btn-sm btn-danger">
+                    <i class="fa-solid fa-trash"></i> Delete
+                </button>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>

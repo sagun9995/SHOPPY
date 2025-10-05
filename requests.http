@@ -1,0 +1,12 @@
+### Get products
+GET http://localhost:9092/
+
+### Get All Products
+GET http://localhost:9092/products
+
+
+### Add new product
+POST http://localhost:9092/products
+Content-Type: application/x-www-form-urlencoded
+
+title=New+Shirt&price=299.99&image=https://example.com/image.jpg
